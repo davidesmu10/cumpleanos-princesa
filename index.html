@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Feliz Cumpleaños, Mi Princesa ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-top: #fff6f9;
+      --bg-mid: #fce2ec;
+      --bg-bot: #f7e4d8;
+      --glass-card: rgba(255, 255, 255, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.95);
+      --rose-dark: #8c1744;
+      --rose-main: #c92a65;
+      --rose-soft: #f06595;
+      --gold: #b47d44;
+      --gold-grad: linear-gradient(135deg, #d7a66c 0%, #f5d8a8 50%, #b0763c 100%);
+      --parchment-bg: linear-gradient(180deg, #fffdf8 0%, #fbf2e3 50%, #f6e7cf 100%);
+      --ink: #2c111d;
+      --ink-soft: #633c4d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 205, 224, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(246, 219, 188, 0.8) 0%, transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(244, 182, 206, 0.75) 0%, transparent 55%),
+        linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
+      color: var(--ink);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #sparkleCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ================= INTRO ANIMADA: FELIZ CUMPLEAÑOS MI PRINCESA ================= */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background:
+        radial-gradient(circle at center, #fff7fa 0%, #fbd3e3 60%, #f3b5ce 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 28px;
+      transition: opacity 0.85s ease, transform 0.85s ease, visibility 0.85s;
+    }
+
+    .intro-overlay.hidden {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .crown-float {
+      font-size: 54px;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 8px 18px rgba(180, 125, 68, 0.35));
+      animation: floatCrown 2.4s ease-in-out infinite;
+    }
+
+    @keyframes floatCrown {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    .intro-sub {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      opacity: 0;
+      animation: riseFade 0.9s ease forwards 0.2s;
+    }
+
+    .intro-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--rose-dark);
+      text-shadow: 0 4px 18px rgba(201, 42, 101, 0.16);
+      margin-bottom: 14px;
+      opacity: 0;
+      animation: riseFade 1s ease forwards 0.45s;
+    }
+
+    .intro-desc {
+      font-size: 15px;
+      color: var(--ink-soft);
+      max-width: 310px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: riseFade 1s ease forwards 0.75s;
+    }
+
+    .btn-enter-intro {
+      padding: 15px 30px;
+      border-radius: 99px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(135deg, var(--rose-soft), var(--rose-main));
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(201, 42, 101, 0.35);
+      opacity: 0;
+      animation: riseFade 1s ease forwards 1s;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-enter-intro:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes riseFade {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= CONTENEDOR PRINCIPAL ================= */
+    .shell {
+      width: 100%;
+      max-width: 425px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Navegación superior con botón Volver y progreso */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      min-height: 32px;
+    }
+
+    .btn-back {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(201, 42, 101, 0.22);
+      color: var(--rose-dark);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+    }
+
+    .btn-back.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .btn-back:active {
+      transform: scale(0.94);
+    }
+
+    .progress-track {
+      flex: 1;
+      display: flex;
+      gap: 5px;
+    }
+
+    .p-dot {
+      height: 4px;
+      flex: 1;
+      border-radius: 99px;
+      background: rgba(140, 23, 68, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .p-dot.active {
+      background: linear-gradient(90deg, var(--rose-soft), var(--rose-main));
+      box-shadow: 0 0 8px rgba(201, 42, 101, 0.35);
+    }
+
+    /* Tarjetas base */
+    .view {
+      display: none;
+      background: var(--glass-card);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 32px;
+      padding: 28px 22px 24px;
+      text-align: center;
+      box-shadow:
+        0 24px 55px rgba(136, 30, 72, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .view::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(180, 125, 68, 0.22);
+      border-radius: 24px;
+      pointer-events: none;
+    }
+
+    .view.active {
+      display: block;
+      animation: viewIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(180, 125, 68, 0.34);
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+    }
+
+    h1, h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    h1 { font-size: 31px; }
+    h2 { font-size: 28px; }
+
+    .lead {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+
+    /* ================= VISTA 1: PULSAR CORAZÓN ================= */
+    .heart-orb {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      margin: 8px auto 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(201, 42, 101, 0.28);
+      animation: spinSlow 16s linear infinite;
+    }
+
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+    .heart-svg {
+      width: 130px;
+      height: 130px;
+      filter: drop-shadow(0 10px 20px rgba(201, 42, 101, 0.28));
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .pct-tag {
+      position: absolute;
+      bottom: 6px;
+      background: #fff;
+      color: var(--rose-main);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 99px;
+      border: 1px solid rgba(201, 42, 101, 0.24);
+    }
+
+    .tap-hint {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--rose-main);
+      animation: pulseHint 1.6s infinite;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.65; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+
+    /* ================= VISTA 2: PERGAMINO CON CARTA ================= */
+    .parchment-wrapper {
+      margin: 6px 0 18px;
+      position: relative;
+    }
+
+    .parchment-roll {
+      height: 16px;
+      background: linear-gradient(180deg, #e7c99b 0%, #fdf2df 45%, #cfa66d 100%);
+      border-radius: 99px;
+      box-shadow: 0 4px 10px rgba(120, 78, 32, 0.22);
+      position: relative;
+      z-index: 2;
+    }
+
+    .parchment-body {
+      background: var(--parchment-bg);
+      border-left: 1px solid rgba(180, 125, 68, 0.35);
+      border-right: 1px solid rgba(180, 125, 68, 0.35);
+      margin: -4px 10px;
+      padding: 20px 18px;
+      text-align: left;
+      max-height: 52vh;
+      overflow-y: auto;
+      box-shadow: inset 0 0 24px rgba(212, 168, 114, 0.25);
+      animation: unrollScroll 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes unrollScroll {
+      from { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; }
+      to { max-height: 52vh; opacity: 1; padding-top: 20px; padding-bottom: 20px; }
+    }
+
+    .parchment-body p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: #4a2818;
+      margin-bottom: 12px;
+    }
+
+    .parchment-sign {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--rose-dark);
+      text-align: right;
+      margin-top: 8px;
+    }
+
+    /* ================= VISTA 3: 100 RAZONES POR LAS QUE TE AMO ================= */
+    .reasons-controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .search-reason {
+      flex: 1;
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(201, 42, 101, 0.24);
+      background: rgba(255, 255, 255, 0.9);
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .btn-random {
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(180, 125, 68, 0.4);
+      background: #fff9f0;
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .highlight-reason {
+      background: linear-gradient(135deg, #fff0f5, #fff8ee);
+      border: 1px solid rgba(201, 42, 101, 0.25);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--rose-dark);
+    }
+
+    .reasons-list {
+      max-height: 36vh;
+      overflow-y: auto;
+      text-align: left;
+      display: grid;
+      gap: 7px;
+      padding-right: 4px;
+      margin-bottom: 16px;
+    }
+
+    .reasons-list::-webkit-scrollbar {
+      width: 5px;
+    }
+    .reasons-list::-webkit-scrollbar-thumb {
+      background: rgba(201, 42, 101, 0.28);
+      border-radius: 99px;
+    }
+
+    .reason-item {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(201, 42, 101, 0.12);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13.2px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    .reason-num {
+      font-weight: 700;
+      color: var(--rose-main);
+      min-width: 26px;
+    }
+
+    /* ================= VISTA 4 & 5: AUDIOS ================= */
+    .audio-box {
+      background: linear-gradient(145deg, #ffffff, #fff2f6);
+      border: 1px solid rgba(201, 42, 101, 0.22);
+      border-radius: 22px;
+      padding: 16px;
+      margin: 12px 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      box-shadow: 0 10px 24px rgba(140, 23, 68, 0.08);
+    }
+
+    .play-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--rose-soft), var(--rose-main));
+      color: #fff;
+      font-size: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(201, 42, 101, 0.32);
+    }
+
+    .wave-bars {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 20px;
+      margin-top: 7px;
+    }
+
+    .wave-bars span {
+      width: 3px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--rose-soft);
+    }
+
+    .is-playing .wave-bars span {
+      animation: eqDance 0.75s infinite ease-in-out;
+    }
+    .is-playing .wave-bars span:nth-child(2n) { animation-delay: 0.15s; }
+    .is-playing .wave-bars span:nth-child(3n) { animation-delay: 0.3s; }
+
+    @keyframes eqDance {
+      0%, 100% { height: 5px; }
+      50% { height: 20px; }
+    }
+
+    .vinyl-wrap {
+      width: 136px;
+      height: 136px;
+      margin: 4px auto 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .vinyl {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, #fff 16%, #c92a65 17%, #8c1744 33%, #1e1218 34%, #2d1923 50%, #170d12 51%, #2b1821 70%, #140a0f 100%);
+      box-shadow: 0 12px 26px rgba(44, 17, 29, 0.25);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: spinVinyl 8s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .is-playing .vinyl {
+      animation-play-state: running;
+    }
+
+    @keyframes spinVinyl { to { transform: rotate(360deg); } }
+
+    /* ================= VISTA 6: FOTO DE LOS DOS ================= */
+    .photo-frame {
+      background: #ffffff;
+      padding: 12px 12px 20px;
+      border-radius: 20px;
+      box-shadow: 0 16px 36px rgba(84, 24, 50, 0.16);
+      border: 1.5px solid rgba(180, 125, 68, 0.3);
+      max-width: 285px;
+      margin: 6px auto 16px;
+      position: relative;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      border-radius: 13px;
+      display: block;
+    }
+
+    .photo-dedication {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 10px;
+    }
+
+    /* ================= VISTA 7: INVITACIÓN FINAL ================= */
+    .invite-card {
+      background: linear-gradient(155deg, #ffffff 0%, #fff5f8 58%, #fcf1e3 100%);
+      border: 1.5px solid rgba(180, 125, 68, 0.55);
+      border-radius: 22px;
+      padding: 18px 16px;
+      margin: 10px 0 16px;
+      text-align: left;
+      box-shadow: 0 12px 26px rgba(180, 125, 68, 0.14);
+    }
+
+    .invite-top {
+      font-family: 'Cinzel', serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold);
+      border-bottom: 1px dashed rgba(180, 125, 68, 0.45);
+      padding-bottom: 9px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .invite-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-bottom: 12px;
+    }
+
+    .invite-row:last-child { margin-bottom: 0; }
+
+    .invite-ico { font-size: 19px; line-height: 1.2; }
+
+    .invite-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+    }
+
+    .invite-val {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    /* Botones */
+    .btn-main {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--rose-soft) 0%, var(--rose-main) 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(201, 42, 101, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-main:active { transform: scale(0.97); }
+
+    .btn-maps {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px;
+      border-radius: 15px;
+      background: var(--ink);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 8px 20px rgba(44, 17, 29, 0.22);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="sparkleCanvas"></canvas>
+
+  <!-- PANTALLA 0: ANIMACIÓN INICIAL -->
+  <div class="intro-overlay" id="introOverlay">
+    <div class="crown-float">👑</div>
+    <div class="intro-sub">Hoy celebramos tu vida</div>
+    <h1 class="intro-title">Feliz Cumpleaños,<br>Mi Princesa ✨</h1>
+    <p class="intro-desc">
+      Preparé este pequeño mundo lleno de amor, recuerdos y una sorpresa muy especial para ti.
+    </p>
+    <button class="btn-enter-intro" onclick="startExperience()">Comenzar mi sorpresa ❤️
+    </button>
+  </div>
+
+  <!-- EXPERIENCIA PRINCIPAL -->
+  <div class="shell">
+    <!-- Barra superior con Volver y Progreso -->
+    <div class="top-nav">
+      <button class="btn-back hidden" id="btnBack" onclick="goBack()">← Atrás</button>
+      <div class="progress-track" id="progressTrack">
+        <div class="p-dot active"></div>
+        <div class="p-dot"></div>
+        <div class="p-dot"></div>
+        <div class="p-dot"></div>
+        <div class="p-dot"></div>
+        <div class="p-dot"></div>
+        <div class="p-dot"></div>
+      </div>
+    </div>
+
+    <!-- VISTA 1: PULSAR PANTALLA PARA ABRIR EL PERGAMINO -->
+    <section class="view active" id="step-1" onclick="tapHeart(event)">
+      <span class="tag-pill">✨ 11 de Diciembre ✨</span>
+      <h1>Hola amor, ¿buenos días?</h1>
+      <p class="lead">Soy yo, tu novio ❤️<br>Pulsa la pantalla varias veces para llenar el corazón y abrir tu carta.</p>
+
+      <div class="heart-orb">
+        <div class="orbit-ring"></div>
+        <svg class="heart-svg" id="heartSvg" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="roseFill" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8c1744" />
+              <stop offset="55%" stop-color="#e64980" />
+              <stop offset="100%" stop-color="#ff85a1" />
+            </linearGradient>
+            <clipPath id="clipH">
+              <path d="M50 88 C20 68 5 50 5 30 C5 15 17 5 30 5 C40 5 47 11 50 18 C53 11 60 5 70 5 C83 5 95 15 95 30 C95 50 80 68 50 88 Z"/>
+            </clipPath>
+          </defs>
+          <path d="M50 88 C20 68 5 50 5 30 C5 15 17 5 30 5 C40 5 47 11 50 18 C53 11 60 5 70 5 C83 5 95 15 95 30 C95 50 80 68 50 88 Z"
+                fill="rgba(255,255,255,0.88)" stroke="#c92a65" stroke-width="2.2"/>
+          <rect id="heartRect" x="0" y="100" width="100" height="100" fill="url(#roseFill)" clip-path="url(#clipH)" style="transition: y 0.25s ease;" />
+        </svg>
+        <span class="pct-tag" id="pctTag">0%</span>
+      </div>
+
+      <div class="tap-hint" id="tapHint">🌸 Pulsa la pantalla varias veces para continuar</div>
+    </section>
+
+    <!-- VISTA 2: PERGAMINO CON CARTA ROMÁNTICA -->
+    <section class="view" id="step-2">
+      <span class="tag-pill">📜 Una carta para ti</span>
+      <h2>Para la mujer de mi vida</h2>
+
+      <div class="parchment-wrapper">
+        <div class="parchment-roll"></div>
+        <div class="parchment-body">
+          <p>Mi amor, mi princesa:</p>
+          <p>
+            Hoy no solo celebro el día en que naciste, sino la fortuna inmensa de coincidir contigo en esta vida y poder caminar a tu lado. Llegas a un año más de vida y verte crecer, luchar por tus sueños y brillar con esa luz tan tuya me llena el alma de orgullo.
+          </p>
+          <p>
+            Gracias por permitirme ser parte de tus días, por tu ternura, por tu fuerza y por hacer que cada momento juntos tenga un significado especial. Me haces sentir el hombre más feliz y afortunado del mundo por tenerte.
+          </p>
+          <p>
+            Que este nuevo año te regale salud, paz en el corazón y razones infinitas para sonreír. Aquí estoy yo, hoy y siempre, para cuidarte, consentirte y amarte bonito.
+          </p>
+          <div class="parchment-sign">Feliz cumpleaños, amor de mi vida ❤️</div>
+        </div>
+        <div class="parchment-roll"></div>
+      </div>
+
+      <button class="btn-main" onclick="goToStep(3)">Ver 100 razones por las que te amo →</button>
+    </section>
+
+    <!-- VISTA 3: 100 RAZONES POR LAS QUE TE AMO -->
+    <section class="view" id="step-3">
+      <span class="tag-pill">💖 De la 1 a la 100</span>
+      <h2>100 razones por las que te amo</h2>
+
+      <div class="highlight-reason" id="randomReasonBox">
+        ✨ #1: Por esa sonrisa tuya que me alegra hasta el día más pesado.
+      </div>
+
+      <div class="reasons-controls">
+        <input type="text" class="search-reason" id="reasonSearch" placeholder="Buscar una razón o número..." oninput="filterReasons()" />
+        <button class="btn-random" onclick="pickRandomReason()">🎲 Otra al azar</button>
+      </div>
+
+      <div class="reasons-list" id="reasonsList"></div>
+
+      <button class="btn-main" onclick="goToStep(4)">Escuchar mi mensaje de voz →</button>
+    </section>
+
+    <!-- VISTA 4: AUDIO DE VOZ -->
+    <section class="view" id="step-4">
+      <span class="tag-pill">🎙️ De mí para ti</span>
+      <h2>Escucha mi voz hoy</h2>
+      <p class="lead">Grabé este audio especialmente para ti en este día tan especial.</p>
+
+      <div class="audio-box" id="voiceBox">
+        <button class="play-circle" id="voiceBtn" onclick="toggleAudio('voiceAudio', 'voiceBtn', 'voiceBox')">▶</button>
+        <div style="flex:1; min-width:0;">
+          <div style="font-weight:700; font-size:15px; color:var(--ink);">Feliz Cumpleaños Amor ❤️</div>
+          <div style="font-size:12.5px; color:var(--ink-soft); margin-top:2px;">Mensaje de tu novio</div>
+          <div class="wave-bars">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <audio id="voiceAudio" src="assets/mi-audio.mp3" preload="metadata" onended="resetAudioUI('voiceBtn', 'voiceBox')"></audio>
+
+      <button class="btn-main" onclick="goToStep(5)">Siguiente: nuestra canción →</button>
+    </section>
+
+    <!-- VISTA 5: CANCIÓN AMOR DE MI VIDA - MALUMA -->
+    <section class="view" id="step-5">
+      <span class="tag-pill">🎶 Nuestra Melodía</span>
+      <h2>Amor de Mi Vida</h2>
+      <p class="lead" style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:18px; color:var(--rose-dark); margin-bottom:10px;">
+        “Porque tú eres el amor de mi vida...”
+      </p>
+
+      <div class="vinyl-wrap" id="vinylWrap">
+        <div class="vinyl">
+          <span style="font-size:16px;">❤️</span>
+        </div>
+      </div>
+
+      <div class="audio-box" id="songBox" style="margin-top:0;">
+        <button class="play-circle" id="songBtn" onclick="toggleAudio('songAudio', 'songBtn', 'songBox', 'vinylWrap')">▶</button>
+        <div style="flex:1; min-width:0;">
+          <div style="font-weight:700; font-size:15px; color:var(--ink);">Amor de Mi Vida</div>
+          <div style="font-size:12.5px; color:var(--ink-soft); margin-top:2px;">Maluma ✨</div>
+          <div class="wave-bars">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <audio id="songAudio" src="assets/amor-de-mi-vida.mp3" preload="metadata" onended="resetAudioUI('songBtn', 'songBox', 'vinylWrap')"></audio>
+
+      <button class="btn-main" onclick="goToStep(6)">Ver nuestro recuerdo →</button>
+    </section>
+
+    <!-- VISTA 6: FOTO DE LOS DOS -->
+    <section class="view" id="step-6">
+      <span class="tag-pill">📸 Nosotros</span>
+      <h2>Mi lugar favorito en el mundo</h2>
+
+      <div class="photo-frame">
+        <img src="assets/foto.jpg" alt="Nosotros" onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='flex';" />
+        <div id="photoFallback" style="display:none; height:215px; border-radius:13px; background:#ffe8f0; color:#8c1744; align-items:center; justify-content:center; flex-direction:column; font-size:13px; padding:14px;">
+          <span style="font-size:32px; margin-bottom:6px;">💑</span>
+          <span>Aquí aparecerá <strong>assets/foto.jpg</strong></span>
+        </div>
+        <div class="photo-dedication">Contigo todo es más bonito ✨</div>
+      </div>
+
+      <p class="lead" style="margin-bottom:16px;">Por mil fotos más, mil aventuras más y toda una vida celebrándote.</p>
+      <button class="btn-main" onclick="goToStep(7, true)">Descubrir tu invitación de hoy 💌</button>
+    </section>
+
+    <!-- VISTA 7: INVITACIÓN FINAL -->
+    <section class="view" id="step-7">
+      <span class="tag-pill">🎟️ Invitación Oficial</span>
+      <h2>¡Hoy empieza la aventura!</h2>
+      <p class="lead" style="margin-bottom:10px;">Alístate porque tu cumpleaños se celebra fuera de la rutina:</p>
+
+      <div class="invite-card">
+        <div class="invite-top">
+          <span>PASE ESPECIAL</span>
+          <span>11 • DIC</span>
+        </div>
+
+        <div class="invite-row">
+          <div class="invite-ico">📍</div>
+          <div>
+            <div class="invite-lbl">Punto de encuentro</div>
+            <div class="invite-val">Estación Envigado</div>
+          </div>
+        </div>
+
+        <div class="invite-row">
+          <div class="invite-ico">🕛</div>
+          <div>
+            <div class="invite-lbl">Hora exacta</div>
+            <div class="invite-val">12:00 m. — Donde empieza nuestra aventura</div>
+          </div>
+        </div>
+
+        <div class="invite-row">
+          <div class="invite-ico">🎒</div>
+          <div>
+            <div class="invite-lbl">No olvides llevar</div>
+            <div class="invite-val">Ropa para dormir y ropa para bañarte</div>
+          </div>
+        </div>
+      </div>
+
+      <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Estacion+Metro+Envigado" target="_blank" rel="noopener noreferrer">
+        🗺️ Abrir Estación Envigado en Maps
+      </a>
+    </section>
+  </div>
+
+  <script>
+    // 100 Razones románticas
+    const reasons100 = [
+      "Por esa sonrisa tuya que me alegra hasta el día más pesado.",
+      "Por la forma en que me miras y me haces sentir en casa.",
+      "Por tu corazón noble y lleno de ternura.",
+      "Por cómo te esfuerzas cada día por salir adelante.",
+      "Por la paz que siento cuando estoy abrazado a ti.",
+      "Por tu risa contagiosa que ilumina cualquier lugar.",
+      "Por hacerme sentir orgulloso de la mujer que eres.",
+      "Por cómo me escuchas y me entiendes sin necesidad de muchas palabras.",
+      "Por tu dulzura cuando me hablas con cariño.",
+      "Por ser mi compañera, mi cómplice y mi mejor amiga.",
+      "Por cada detalle pequeño con el que demuestras tu amor.",
+      "Por la seguridad y confianza que construimos juntos.",
+      "Por cómo te ves cuando estás feliz y emocionada.",
+      "Por tu valentía frente a los retos de la vida.",
+      "Por hacer que los días normales se vuelvan inolvidables.",
+      "Por la calidez de tus abrazos cuando más los necesito.",
+      "Por tu forma tan especial de cuidar a quienes amas.",
+      "Por inspirarme a ser una mejor persona cada día.",
+      "Por nuestros planes juntos y todo lo que soñamos vivir.",
+      "Por cómo me haces reír incluso en medio del cansancio.",
+      "Por tu esencia única que no se compara con nadie.",
+      "Por la ternura de tus besos.",
+      "Por cómo me apoyas en mis proyectos y metas.",
+      "Por tu sensibilidad y empatía con los demás.",
+      "Por el brillo de tus ojos cuando hablamos de nuestro futuro.",
+      "Por cada conversación larga donde se nos pasa el tiempo volando.",
+      "Por tu autenticidad: nunca finges ser quien no eres.",
+      "Por la manera en que tomas mi mano.",
+      "Por hacerme sentir elegido todos los días.",
+      "Por tu paciencia y comprensión.",
+      "Por lo linda que te ves sin importar la hora del día.",
+      "Por tu inteligencia y tu forma de ver la vida.",
+      "Por los recuerdos tan bonitos que ya hemos creado.",
+      "Por cómo me tranquilizas con una sola palabra.",
+      "Por tu alegría espontánea.",
+      "Por ser mi refugio favorito después de un día largo.",
+      "Por la complicidad que tenemos con solo mirarnos.",
+      "Por tu forma tan bonita de amar.",
+      "Por cómo celebras mis logros como si fueran tuyos.",
+      "Por tu dedicación en todo lo que haces.",
+      "Por el aroma de tu piel cuando estás cerca.",
+      "Por cada mensaje tuyo que me saca una sonrisa en medio del día.",
+      "Por tu capacidad de encontrarle el lado bueno a las cosas.",
+      "Por ser exactamente tú, con todas tus virtudes.",
+      "Por la emoción que siento cada vez que nos vamos a ver.",
+      "Por cómo me haces sentir querido y valorado.",
+      "Por tu carácter fuerte y tu corazón suave al mismo tiempo.",
+      "Por los momentos sencillos que contigo se sienten mágicos.",
+      "Por tu lealtad y sinceridad.",
+      "Por ser la protagonista de mis mejores pensamientos.",
+      "Por cómo te preocupas por mi bienestar.",
+      "Por cada aventura que vivimos juntos.",
+      "Por tu forma de iluminar mi vida desde que llegaste.",
+      "Por la ternura con la que me miras cuando crees que no me doy cuenta.",
+      "Por tu energía tan bonita.",
+      "Por hacerme creer en un amor sano, bonito y real.",
+      "Por tu generosidad.",
+      "Por cómo me haces sentir completo cuando estamos juntos.",
+      "Por tu voz, que es de mis sonidos favoritos.",
+      "Por las ganas que me das de luchar por lo nuestro.",
+      "Por tu sentido del humor.",
+      "Por la armonía que siento cuando caminamos juntos.",
+      "Por cada 'te quiero' y cada 'te amo' sincero.",
+      "Por ser mi motivo favorito para celebrar hoy.",
+      "Por tu capacidad de superar cualquier obstáculo.",
+      "Por cómo respetas y cuidas nuestra relación.",
+      "Por los sueños que todavía nos faltan por cumplir.",
+      "Por tu elegancia natural y tu encanto.",
+      "Por hacer que el tiempo contigo siempre sepa a poco.",
+      "Por tu honestidad.",
+      "Por cómo me haces sentir en calma.",
+      "Por cada foto y cada recuerdo guardado en mi mente.",
+      "Por tu corazón tan grande.",
+      "Por la forma en que me das ánimos cuando lo necesito.",
+      "Por ser mi persona favorita en el mundo entero.",
+      "Por tu ternura al despertar.",
+      "Por cómo conviertes cualquier salida en un planazo.",
+      "Por tu fuerza interior.",
+      "Por la conexión tan especial que tenemos.",
+      "Por hacerme sentir que todo vale la pena contigo.",
+      "Por tu manera tan dulce de consentirme.",
+      "Por cada sonrisa que me regalas.",
+      "Por ser mi princesa hoy y siempre.",
+      "Por tu pasión por lo que amas.",
+      "Por la confianza ciega que puedo tener en ti.",
+      "Por cómo me haces sentir afortunado cada mañana.",
+      "Por tu calidez humana.",
+      "Por cada abrazo largo en silencio.",
+      "Por ser mi inspiración diaria.",
+      "Por la alegría de verte cumplir un año más de vida.",
+      "Por cómo me haces sentir en las nubes cuando me besas.",
+      "Por tu sencillez y humildad.",
+      "Por cada plan improvisado que termina siendo perfecto.",
+      "Por la huella tan bonita que dejas en mi vida.",
+      "Por ser mi presente y el futuro que quiero.",
+      "Por tu manera de hacerme sentir amado sin condiciones.",
+      "Por cada detalle que te hace inolvidable.",
+      "Por lo feliz que soy simplemente por tenerte.",
+      "Por ser el amor de mi vida.",
+      "Porque elegirte a ti es y seguirá siendo mi mejor decisión."
+    ];
+
+    const reasonsListEl = document.getElementById('reasonsList');
+    function renderReasons(filter = '') {
+      const q = filter.trim().toLowerCase();
+      reasonsListEl.innerHTML = '';
+      reasons100.forEach((text, index) => {
+        const num = index + 1;
+        if (!q || text.toLowerCase().includes(q) || String(num) === q || ('#' + num) === q) {
+          const div = document.createElement('div');
+          div.className = 'reason-item';
+          div.innerHTML = `<span class="reason-num">#${num}</span><span>${text}</span>`;
+          reasonsListEl.appendChild(div);
+        }
+      });
+    }
+    renderReasons();
+
+    function filterReasons() {
+      renderReasons(document.getElementById('reasonSearch').value);
+    }
+
+    function pickRandomReason() {
+      const idx = Math.floor(Math.random() * reasons100.length);
+      document.getElementById('randomReasonBox').textContent = `✨ #${idx + 1}: ${reasons100[idx]}`;
+    }
+
+    // Intro inicial con confeti
+    window.addEventListener('load', () => {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 80,
+          spread: 70,
+          origin: { y: 0.55 },
+          colors: ['#c92a65', '#ff85a1', '#d7a66c', '#ffffff']
+        });
+      }
+    });
+
+    function startExperience() {
+      document.getElementById('introOverlay').classList.add('hidden');
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 60,
+          spread: 65,
+          origin: { y: 0.6 },
+          colors: ['#c92a65', '#f06595', '#d7a66c']
+        });
+      }
+    }
+
+    // Navegación adelante y atrás
+    let currentStep = 1;
+    let taps = 0;
+    const maxTaps = 6;
+    let heartUnlocked = false;
+
+    function tapHeart(e) {
+      if (heartUnlocked) return;
+      taps++;
+      const pct = Math.min(Math.round((taps / maxTaps) * 100), 100);
+      document.getElementById('heartRect').setAttribute('y', 100 - pct);
+      document.getElementById('pctTag').textContent = pct + '%';
+
+      const svg = document.getElementById('heartSvg');
+      svg.style.transform = 'scale(1.15)';
+      setTimeout(() => svg.style.transform = 'scale(1)', 140);
+
+      if (typeof confetti === 'function' && e) {
+        confetti({
+          particleCount: 12,
+          spread: 45,
+          startVelocity: 18,
+          scalar: 0.7,
+          origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight },
+          colors: ['#e64980', '#d7a66c', '#ffccd5']
+        });
+      }
+
+      if (taps >= maxTaps) {
+        heartUnlocked = true;
+        document.getElementById('tapHint').textContent = '💖 ¡Corazón lleno! Abriendo tu pergamino...';
+        setTimeout(() => goToStep(2), 600);
+      }
+    }
+
+    function goToStep(step, celebrate = false) {
+      currentStep = step;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('step-' + step).classList.add('active');
+
+      // Mostrar u ocultar botón Atrás
+      const btnBack = document.getElementById('btnBack');
+      if (step > 1) {
+        btnBack.classList.remove('hidden');
+      } else {
+        btnBack.classList.add('hidden');
+      }
+
+      // Actualizar barra de progreso
+      const dots = document.querySelectorAll('.p-dot');
+      dots.forEach((d, idx) => {
+        if (idx < step) d.classList.add('active');
+        else d.classList.remove('active');
+      });
+
+      if (celebrate && typeof confetti === 'function') {
+        confetti({
+          particleCount: 115,
+          spread: 80,
+          origin: { y: 0.6 },
+          colors: ['#c92a65', '#ff7597', '#d7a66c', '#fff0f5']
+        });
+      }
+    }
+
+    function goBack() {
+      if (currentStep > 1) {
+        goToStep(currentStep - 1);
+      }
+    }
+
+    // Reproductores de audio
+    function toggleAudio(audioId, btnId, boxId, extraId = null) {
+      const audio = document.getElementById(audioId);
+      const btn = document.getElementById(btnId);
+      const box = document.getElementById(boxId);
+      const extra = extraId ? document.getElementById(extraId) : null;
+
+      document.querySelectorAll('audio').forEach(a => {
+        if (a.id !== audioId && !a.paused) a.pause();
+      });
+      document.querySelectorAll('.play-circle').forEach(b => {
+        if (b.id !== btnId) b.textContent = '▶';
+      });
+      document.querySelectorAll('.audio-box').forEach(w => {
+        if (w.id !== boxId) w.classList.remove('is-playing');
+      });
+      const vWrap = document.getElementById('vinylWrap');
+      if (vWrap && extraId !== 'vinylWrap') vWrap.classList.remove('is-playing');
+
+      if (audio.paused) {
+        audio.play().catch(() => {
+          alert('Asegúrate de tener el archivo dentro de la carpeta assets/.');
+        });
+        btn.textContent = '⏸';
+        box.classList.add('is-playing');
+        if (extra) extra.classList.add('is-playing');
+      } else {
+        audio.pause();
+        btn.textContent = '▶';
+        box.classList.remove('is-playing');
+        if (extra) extra.classList.remove('is-playing');
+      }
+    }
+
+    function resetAudioUI(btnId, boxId, extraId = null) {
+      document.getElementById(btnId).textContent = '▶';
+      document.getElementById(boxId).classList.remove('is-playing');
+      if (extraId) document.getElementById(extraId).classList.remove('is-playing');
+    }
+
+    // Partículas brillantes flotando
+    const canvas = document.getElementById('sparkleCanvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, dots = [];
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const palette = ['rgba(230, 73, 128, 0.25)', 'rgba(180, 125, 68, 0.28)', 'rgba(255, 255, 255, 0.75)'];
+    for (let i = 0; i < 36; i++) {
+      dots.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 1.5 + Math.random() * 3,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: -0.25 - Math.random() * 0.5,
+        c: palette[i % palette.length]
+      });
+    }
+
+    function loopParticles() {
+      ctx.clearRect(0, 0, W, H);
+      for (const d of dots) {
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.y < -10) { d.y = H + 10; d.x = Math.random() * W; }
+        if (d.x < -10) d.x = W + 10;
+        if (d.x > W + 10) d.x = -10;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = d.c;
+        ctx.fill();
+      }
+      requestAnimationFrame(loopParticles);
+    }
+    loopParticles();
+  </script>
+</body>
+</html>
